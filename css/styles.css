@@ -167,7 +167,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .con-intro body{overflow:hidden}
 .intro-nombre{display:inline-block;overflow:hidden;padding:.05em .02em .15em;font-size:clamp(48px,11vw,150px);font-weight:800;letter-spacing:-.045em;line-height:1;white-space:nowrap;perspective:600px}
 .letra{display:inline-block;transition:transform .5s cubic-bezier(.7,0,.3,1) calc(var(--i) * 40ms)}
-.intro.baja .letra{transform:translateY(120%)}
+.intro.baja .letra{transform:translateY(1.3em)}
 .intro.fuera{opacity:0}
 
 /* El ojo (la "C" del logo) */
