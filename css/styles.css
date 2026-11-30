@@ -172,6 +172,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 
 /* El ojo (la "C" del logo) */
 .ojo svg{width:.6em;height:.72em;display:block;margin-right:.01em}
+.ojo{color:var(--ink)}
 .con-intro .ojo{animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
 .ojo.parpadea{animation:parpadeo .16s ease-in-out 2}
 .ojo.voltea{animation:voltea .55s cubic-bezier(.6,0,.3,1)}
