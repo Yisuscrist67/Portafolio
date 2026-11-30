@@ -85,6 +85,11 @@ h2{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.03em;font-we
 .rubros .t{font-size:clamp(26px,4vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
 .rubros .c{color:var(--muted);font-size:14px;white-space:nowrap}
 .rubros a:hover{padding-left:12px;color:var(--accent)}
+.rubros a:hover .t{
+  text-decoration-line: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
 
 /* ---------- Sobre mí ---------- */
 .about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,72px);align-items:start}
