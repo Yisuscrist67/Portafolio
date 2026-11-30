@@ -7,8 +7,8 @@ LAYOUT: barra fija, hero collage, cintas, dos categorías, rubros, sobre mí, co
 */
 :root{
   color-scheme:dark;
-  --bg:#0b0b0b; --ink:#f1ede6; --muted:#8f8a82; --line:#26241f;
-  --accent:#ff4a1c; --accent-ink:#0b0b0b; --card:#161513;
+  --bg: #0A0600;; --ink:#f1ede6; --muted:#8f8a82; --line:#26241f;
+  --accent: #E3FFFD; --accent-ink:#0b0b0b; --card:#161513;
   --font:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
