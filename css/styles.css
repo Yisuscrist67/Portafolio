@@ -160,3 +160,17 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .visor-desc:empty{display:none}
 .visor-fotos{display:grid;gap:12px;padding:20px 28px 28px}
 .visor-fotos img{width:100%;height:auto;display:block;border-radius:6px}
+
+/* ---------- Intro ---------- */
+.intro{display:none}
+.con-intro .intro{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:var(--bg);transition:opacity .5s}
+.con-intro body{overflow:hidden}
+.intro-nombre{display:inline-block;overflow:hidden;padding:.05em .02em .15em;font-size:clamp(48px,11vw,150px);font-weight:800;letter-spacing:-.045em;line-height:1;animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+.letra{display:inline-block;transition:transform .5s cubic-bezier(.7,0,.3,1) calc(var(--i) * 40ms)}
+.intro.baja .letra{transform:translateY(120%)}
+.intro.fuera{opacity:0}
+.logo{display:inline-block;overflow:hidden}
+.con-intro .logo:not(.listo){opacity:0}
+.con-intro .logo:not(.sube) .letra{transform:translateY(120%)}
+.logo .letra{transition-timing-function:cubic-bezier(.2,.8,.2,1)}
