@@ -7,8 +7,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<script>
+  if (!sessionStorage.getItem('introVisto') &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('con-intro');
+  }
+</script>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <span class="intro-nombre" id="introNombre">Chris Vivas</span>
+</div>
 
 <header class="bar">
   <a class="logo" href="#top">Chris Vivas</a>
@@ -118,7 +127,7 @@
 </dialog>
 
 <div class="cursor" id="cursor" aria-hidden="true"><b id="cursorLabel">Ver proyecto</b></div>
-
+<script src="js/intro.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
