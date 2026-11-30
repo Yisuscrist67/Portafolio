@@ -161,15 +161,29 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .visor-fotos{display:grid;gap:12px;padding:20px 28px 28px}
 .visor-fotos img{width:100%;height:auto;display:block;border-radius:6px}
 
-/* ---------- Intro ---------- */
+/* ---------- Intro: ojo → parpadea → se voltea → escribe → va al logo ---------- */
 .intro{display:none}
 .con-intro .intro{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:var(--bg);transition:opacity .5s}
 .con-intro body{overflow:hidden}
-.intro-nombre{display:inline-block;overflow:hidden;padding:.05em .02em .15em;font-size:clamp(48px,11vw,150px);font-weight:800;letter-spacing:-.045em;line-height:1;animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
-@keyframes pop{from{opacity:0;transform:scale(.8)}}
+.intro-nombre{display:inline-block;overflow:hidden;padding:.05em .02em .15em;font-size:clamp(48px,11vw,150px);font-weight:800;letter-spacing:-.045em;line-height:1;white-space:nowrap;perspective:600px}
 .letra{display:inline-block;transition:transform .5s cubic-bezier(.7,0,.3,1) calc(var(--i) * 40ms)}
 .intro.baja .letra{transform:translateY(120%)}
 .intro.fuera{opacity:0}
+
+/* El ojo (la "C" del logo) */
+.ojo svg{width:.6em;height:.72em;display:block;margin-right:.01em}
+.con-intro .ojo{animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.ojo.parpadea{animation:parpadeo .16s ease-in-out 2}
+.ojo.voltea{animation:voltea .55s cubic-bezier(.6,0,.3,1)}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes parpadeo{50%{transform:scaleY(.1)}}
+@keyframes voltea{to{transform:rotateY(360deg)}}
+
+/* El resto del nombre se "escribe" ensanchándose */
+.resto{display:inline-block;vertical-align:bottom;overflow:hidden;max-width:0;padding-right:.05em;transition:max-width .8s cubic-bezier(.4,0,.2,1)}
+.resto.escribe{max-width:8em}
+
+/* Logo del header */
 .logo{display:inline-block;overflow:hidden}
 .con-intro .logo:not(.listo){opacity:0}
 .con-intro .logo:not(.sube) .letra{transform:translateY(120%)}
