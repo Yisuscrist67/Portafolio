@@ -5,10 +5,16 @@ const pal = [
   ['#c9f24a','#111'],['#7a2bff','#f1ede6'],['#f1ede6','#d1261b'],['#2b2b2b','#e9e2d4'],
   ['#ff9fc6','#111'],['#0f5c3a','#f1ede6']
 ];
+// ¿Este color hex es claro? (#111 o #e9e2d4 → true/false)
+const hexClaro = h => {
+  if (h.length === 4) h = '#' + [...h.slice(1)].map(c => c + c).join('');
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  return 0.299*r + 0.587*g + 0.114*b > 150;
+};
 const art = (i, title, sub, size=32) => {
   const [bg, fg] = pal[i % pal.length];
   const ang = 120 + i * 37;
-  return `<div class="art" style="background:linear-gradient(${ang}deg,${bg},${bg} 55%,color-mix(in srgb,${bg} 70%,${fg}));color:${fg};font-size:${size}px"><small>${sub}</small><span>${title}</span></div>`;
+  return `<div class="art" data-tono="${hexClaro(bg) ? 'claro' : 'oscuro'}" style="background:linear-gradient(${ang}deg,${bg},${bg} 55%,color-mix(in srgb,${bg} 70%,${fg}));color:${fg};font-size:${size}px"><small>${sub}</small><span>${title}</span></div>`;
 };
 
 // Hero collage
@@ -153,6 +159,17 @@ const cur = document.getElementById('cursor');
 const label = document.getElementById('cursorLabel');
 const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ¿Qué hay detrás del cursor: un fondo claro u oscuro?
+const fondoClaro = (el) => {
+  for (; el && el !== document.documentElement; el = el.parentElement) {
+    if (el.dataset.tono) return el.dataset.tono === 'claro';
+    const [r, g, b, a = 1] = getComputedStyle(el).backgroundColor.match(/[\d.]+/g).map(Number);
+    if (a > 0) return 0.299*r + 0.587*g + 0.114*b > 150;
+  }
+  return false;
+};
+
 if (fine && !calm) {
   let x=-100,y=-100,cx=-100,cy=-100;
   document.addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY});
@@ -166,6 +183,7 @@ if (fine && !calm) {
     const t = e.target.closest('[data-cursor]');
     if(t){ label.textContent = t.dataset.cursor; cur.classList.add('on'); }
     else cur.classList.remove('on');
+     cur.classList.toggle('dark', fondoClaro(e.target));
   });
   document.addEventListener('mouseleave',()=>{x=y=-100});
 }
