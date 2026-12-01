@@ -114,7 +114,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .note{font-size:13px;color:var(--muted);text-align:center;padding:10px}
 
 /* ---------- Cursor ---------- */
-.cursor{position:fixed;left:0;top:0;width:44px;height:44px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:100;transform:translate(-100px,-100px);transition:width .25s,height .25s,background .25s,margin .25s;display:none;align-items:center;justify-content:center;margin:-22px 0 0 -22px}
+.cursor{position:fixed;left:0;top:0;width:44px;height:44px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:100;transform:translate(-100px,-100px);transition:width .25s,height .25s,background .25s,margin .25s,border-color .25s;display:none;align-items:center;justify-content:center;margin:-22px 0 0 -22px}
 .cursor b{font-size:13px;font-weight:600;color:var(--accent-ink);opacity:0;white-space:nowrap;transition:opacity .2s}
 .cursor.on{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--accent)}
 .cursor.on b{opacity:1}
