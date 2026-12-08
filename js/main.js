@@ -171,19 +171,21 @@ const fondoClaro = (el) => {
 };
 
 if (fine && !calm) {
-  let x=-100,y=-100,cx=-100,cy=-100;
-  document.addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY});
+  let x=-100,y=-100,cx=-100,cy=-100, andando=false;
   const loop = () => {
     cx += (x-cx)*.2; cy += (y-cy)*.2;
     cur.style.transform = `translate(${cx}px,${cy}px)`;
+    // Si ya llegó (menos de medio píxel), se detiene hasta el próximo movimiento
+    if (Math.abs(x-cx) < .5 && Math.abs(y-cy) < .5) { andando = false; return; }
     requestAnimationFrame(loop);
   };
-  loop();
+  const mover = () => { if (!andando) { andando = true; requestAnimationFrame(loop); } };
+  document.addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;mover()});
   document.addEventListener('mouseover',e=>{
     const t = e.target.closest('[data-cursor]');
     if(t){ label.textContent = t.dataset.cursor; cur.classList.add('on'); }
     else cur.classList.remove('on');
-     cur.classList.toggle('dark', fondoClaro(e.target));
+    cur.classList.toggle('dark', fondoClaro(e.target));
   });
-  document.addEventListener('mouseleave',()=>{x=y=-100});
+  document.addEventListener('mouseleave',()=>{x=y=-100;mover()});
 }
